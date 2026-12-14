@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Roomly — 3D Room Planner</title>
+    <link rel="icon" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2042'%20fill='none'%3e%3cpath%20fill='%23117963'%20d='M17.5%201.7a5%205%200%200%201%205%200L38%2010.5a2%202%200%200%201%201%201.7v17.5a3%203%200%200%201-1.5%202.6l-16%209a3%203%200%200%201-3%200l-16-9A3%203%200%200%201%201%2029.7V12.2a2%202%200%200%201%201-1.7Z'/%3e%3cpath%20d='M8%2017v11l12%206.8%2012-6.9V14L20%207.2%208%2014l12%206.9L32%2014M20%2021v14'%20stroke='white'%20stroke-width='2.7'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-D21pI3FH.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CdlgToaF.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BO9oCDg-.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2042'%20fill='none'%3e%3cpath%20fill='%23117963'%20d='M17.5%201.7a5%205%200%200%201%205%200L38%2010.5a2%202%200%200%201%201%201.7v17.5a3%203%200%200%201-1.5%202.6l-16%209a3%203%200%200%201-3%200l-16-9A3%203%200%200%201%201%2029.7V12.2a2%202%200%200%201%201-1.7Z'/%3e%3cpath%20d='M8%2017v11l12%206.8%2012-6.9V14L20%207.2%208%2014l12%206.9L32%2014M20%2021v14'%20stroke='white'%20stroke-width='2.7'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" alt="" />Roomly</div>
+      <i class="divider"></i>
+      <button id="choose" aria-haspopup="true">
+        <strong id="room-name"></strong><i data-icon="ChevronDown"></i>
+      </button>
+      <span id="saved"><i data-icon="CloudCheck"></i><span>Saved</span></span>
+      <div class="space"></div>
+      <button id="undo" title="Undo (Ctrl + Z)"><i data-icon="Undo2"></i></button>
+      <button id="redo" title="Redo (Ctrl + Shift + Z)"><i data-icon="Redo2"></i></button>
+      <i class="divider"></i>
+      <button id="guide"><i data-icon="CircleHelp"></i><span>Guide</span></button>
+      <button id="snapshot" class="primary"><i data-icon="Camera"></i><span>Snapshot</span></button>
+    </header>
+    <main>
+      <aside>
+        <nav>
+          <button class="active" id="furniture"><i data-icon="Armchair"></i>Furniture</button>
+          <button id="room"><i data-icon="Box"></i>Room</button>
+        </nav>
+        <section id="library">
+          <label class="search"
+            ><i data-icon="Search"></i
+            ><input id="search" type="search" placeholder="Search furniture" aria-label="Search furniture"
+          /></label>
+          <div class="filters">
+            <button class="active">All</button><button>Seating</button><button>Tables</button>
+            <button id="more">More<i data-icon="ChevronDown"></i></button>
+          </div>
+          <div id="catalog"></div>
+        </section>
+        <section id="settings" hidden></section>
+      </aside>
+      <section id="studio" aria-label="Interactive room planner">
+        <div id="view"></div>
+        <svg id="dimensions" aria-hidden="true"></svg>
+        <div class="float views">
+          <button class="active" id="model"><i data-icon="Box"></i>3D</button>
+          <button id="plan"><i data-icon="Scan"></i>2D</button>
+          <button id="walk"><i data-icon="Footprints"></i>Walk</button>
+        </div>
+        <div class="tools">
+          <button class="float active" id="measure" title="Show or hide measurements">
+            <i data-icon="Ruler"></i><span>Dimensions</span>
+          </button>
+          <button class="float" id="expand" title="Toggle expanded view"><i data-icon="Maximize"></i></button>
+        </div>
+        <div id="inspector" class="float" hidden></div>
+        <div id="toast" hidden role="status"></div>
+        <div class="float controls">
+          <button id="select" class="active" title="Select and move furniture">
+            <i data-icon="MousePointer2"></i>
+          </button>
+          <button id="pan" title="Pan view"><i data-icon="Hand"></i></button>
+          <i class="divider"></i>
+          <button id="out" title="Zoom out"><i data-icon="Minus"></i></button>
+          <button id="zoom" title="Reset zoom">100%</button>
+          <button id="in" title="Zoom in"><i data-icon="Plus"></i></button>
+          <i class="divider"></i>
+          <button id="reset" title="Reset view"><i data-icon="Focus"></i></button>
+        </div>
+        <div class="float walking" hidden>
+          <span>Drag to look · WASD to move</span>
+          <button id="left" title="Move left"><i data-icon="ArrowLeft"></i></button>
+          <button id="up" title="Move forward"><i data-icon="ArrowUp"></i></button>
+          <button id="down" title="Move back"><i data-icon="ArrowDown"></i></button>
+          <button id="right" title="Move right"><i data-icon="ArrowRight"></i></button>
+        </div>
+        <button id="hint" title="View controls">
+          <i data-icon="Mouse"></i><span>Drag to orbit · Scroll to zoom</span>
+        </button>
+      </section>
+    </main>
+    <div id="popover" class="float" hidden></div>
+    <dialog></dialog>
+  </body>
+</html>
