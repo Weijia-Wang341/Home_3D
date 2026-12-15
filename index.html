@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Roomly — 3D Room Planner</title>
     <link rel="icon" href="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2042'%20fill='none'%3e%3cpath%20fill='%23117963'%20d='M17.5%201.7a5%205%200%200%201%205%200L38%2010.5a2%202%200%200%201%201%201.7v17.5a3%203%200%200%201-1.5%202.6l-16%209a3%203%200%200%201-3%200l-16-9A3%203%200%200%201%201%2029.7V12.2a2%202%200%200%201%201-1.7Z'/%3e%3cpath%20d='M8%2017v11l12%206.8%2012-6.9V14L20%207.2%208%2014l12%206.9L32%2014M20%2021v14'%20stroke='white'%20stroke-width='2.7'%20stroke-linecap='round'%20stroke-linejoin='round'/%3e%3c/svg%3e" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-CFXhmDIK.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-B06mpAQG.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-LkFOd38c.css">
+    <script type="module" crossorigin src="./assets/index-BUnV4NpB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DXLhGJgn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DFrw3E0A.css">
   </head>
   <body>
     <header>
@@ -29,7 +29,7 @@
       <button id="snapshot" class="primary"><i data-icon="Camera"></i><span>Snapshot</span></button>
     </header>
     <main>
-      <aside>
+      <aside id="sidebar">
         <nav>
           <button class="active" id="furniture"><i data-icon="Armchair"></i>Furniture</button>
           <button id="room"><i data-icon="Box"></i>Room</button>
@@ -49,6 +49,14 @@
       </aside>
       <section id="studio" aria-label="Interactive room planner">
         <div id="view"></div>
+        <button
+          id="sidebarToggle"
+          aria-controls="sidebar"
+          aria-expanded="true"
+          title="Hide Furniture and Room panel"
+        >
+          <i data-icon="ChevronDown"></i>
+        </button>
         <svg id="dimensions" aria-hidden="true"></svg>
         <div class="float views">
           <button class="active" id="model"><i data-icon="Box"></i>3D</button>
